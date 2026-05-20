@@ -2,7 +2,7 @@
   "name": "goldsrc-mod-tools",
   "displayName": "GoldSrc Mod Tools",
   "description": "VS Code extension for GoldSrc mod... modding. Has support for: .res files, cfg files, liblist.gam, WAD/PAK tools, FGD support, Hammer integration",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "author": "veeλnti",
   "publisher": "veeanti",
   "repository": {
