@@ -1,0 +1,37 @@
+{
+  "scopeName": "source.res",
+  "name": "RES",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.res",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.line.hash.res",
+      "match": "#.*$"
+    },
+    {
+      "name": "keyword.control.res",
+      "match": "\\b(entities|world|studio|soundprecache|modelprecache|spriteprecache)\\b"
+    },
+    {
+      "name": "keyword.type.res",
+      "match": "\\b(player|info_player|weapon_|ammo_|item_|monster_|trigger_|func_|door_|light_|path_|sound_|env_|trigger_|misc_|item_|weapon_)\\b"
+    },
+    {
+      "name": "string.quoted.double.res",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.res",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "variable.parameter.res",
+      "match": "\\$[_a-zA-Z][_a-zA-Z0-9]*"
+    }
+  ]
+}

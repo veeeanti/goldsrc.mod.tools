@@ -1,0 +1,27 @@
+{
+  "Precache Model": {
+    "prefix": "precache_model",
+    "body": "{models}",
+    "description": "Resource precache entry for a model"
+  },
+  "Precache Sound": {
+    "prefix": "precache_sound",
+    "body": "{sounds}",
+    "description": "Resource precache entry for a sound"
+  },
+  "Precache Sprite": {
+    "prefix": "precache_sprite",
+    "body": "{sprites}",
+    "description": "Resource precache entry for a sprite"
+  },
+  "World Spawn": {
+    "prefix": "worldspawn",
+    "body": "{world",
+    "description": "Worldspawn resource entry"
+  },
+  "Studio Entry": {
+    "prefix": "studio",
+    "body": "{studio",
+    "description": "Studio model entry"
+  }
+}

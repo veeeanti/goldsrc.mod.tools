@@ -1,0 +1,163 @@
+{
+  "name": "goldsrc-mod-tools",
+  "displayName": "GoldSrc Mod Tools",
+  "description": "VS Code extension for GoldSrc mod... modding. Has support for: .res files, cfg files, liblist.gam, WAD/PAK tools, FGD support, Hammer integration",
+  "version": "1.0.3",
+  "author": "veeλnti",
+  "publisher": "veeanti",
+  "repository": {
+    "url": "https://github.com/veeeanti/goldsrc.mod.tools"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onLanguage:cfg",
+    "onLanguage:gam",
+    "onLanguage:res",
+    "onLanguage:fgd"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "res",
+        "extensions": [".res"],
+        "aliases": ["RES", "Resource File"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "gam",
+        "extensions": [".gam"],
+        "aliases": ["GAM", "Game Configuration"]
+      },
+      {
+        "id": "cfg",
+        "extensions": [".cfg"],
+        "aliases": ["CFG", "Config"]
+      },
+      {
+        "id": "fgd",
+        "extensions": [".fgd"],
+        "aliases": ["FGD", "Forge Game Data"]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "res",
+        "scopeName": "source.res",
+        "path": "./syntaxes/res.tmLanguage.json"
+      },
+      {
+        "language": "gam",
+        "scopeName": "source.gam",
+        "path": "./syntaxes/gam.tmLanguage.json"
+      },
+      {
+        "language": "cfg",
+        "scopeName": "source.cfg",
+        "path": "./syntaxes/cfg.tmLanguage.json"
+      },
+      {
+        "language": "fgd",
+        "scopeName": "source.fgd",
+        "path": "./syntaxes/fgd.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "res",
+        "path": "./snippets/res.code-snippets"
+      },
+      {
+        "language": "fgd",
+        "path": "./snippets/fgd.code-snippets"
+      }
+    ],
+    "commands": [
+      {
+        "command": "goldsrc.createPak",
+        "title": "GoldSrc: Create PAK from Directory",
+        "category": "GoldSrc"
+      },
+      {
+        "command": "goldsrc.extractWad",
+        "title": "GoldSrc: Extract WAD Contents",
+        "category": "GoldSrc"
+      },
+      {
+        "command": "goldsrc.packWad",
+        "title": "GoldSrc: Pack WAD from Directory",
+        "category": "GoldSrc"
+      },
+      {
+        "command": "goldsrc.validateLiblist",
+        "title": "GoldSrc: Validate liblist.gam",
+        "category": "GoldSrc"
+      },
+      {
+        "command": "goldsrc.createMod",
+        "title": "GoldSrc: Create New Mod",
+        "category": "GoldSrc"
+      },
+      {
+        "command": "goldsrc.openHammer",
+        "title": "GoldSrc: Open Hammer Editor",
+        "category": "GoldSrc"
+      },
+      {
+        "command": "goldsrc.runMap",
+        "title": "GoldSrc: Run Current Map",
+        "category": "GoldSrc"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "goldsrcPakExplorer",
+          "name": "GoldSrc Pak Explorer"
+        }
+      ]
+    },
+    "viewMenus": {
+      "explorer": [
+        {
+          "command": "goldsrc.createPak",
+          "when": "view == goldsrcPakExplorer",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GoldSrc Mod Tools",
+      "properties": {
+        "goldsrc.gameDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the GoldSrc game/mod directory"
+        },
+        "goldsrc.halfLifePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to Half-Life installation (for Hammer)"
+        },
+        "goldsrc.useHalfLifeSDK": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use Half-Life SDK tools for WAD/PAK operations"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/node": "^20.14.2",
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "scopeName": "source.fgd",
+  "name": "FGD",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.fgd",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.block.fgd",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    {
+      "name": "keyword.control.fgd",
+      "match": "\\b(ENTITY|CLASSDESCRIPTOR|BASE|STUDIO|DOTA)\\b"
+    },
+    {
+      "name": "keyword.type.fgd",
+      "match": "\\b(string|integer|float|vector|angle|choice|spawnflags)\\b"
+    },
+    {
+      "name": "keyword.operator.fgd",
+      "match": "\\b(=\":\"|@|size)\\b"
+    },
+    {
+      "name": "variable.assignment.fgd",
+      "begin": "^[ \\t]*([a-zA-Z_][a-zA-Z0-9_]*)[ \\t]*=",
+      "beginCaptures": {
+        "1": { "name": "variable.other.fgd" }
+      },
+      "end": "$"
+    },
+    {
+      "name": "string.quoted.double.fgd",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.fgd",
+          "match": "\\\\."
+        }
+      ]
+    }
+  ]
+}

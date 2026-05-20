@@ -1,0 +1,13 @@
+**/*.ts
+!**/*.d.ts
+.vscode
+.git
+.gitignore
+node_modules
+npm-debug.log
+tsconfig.json
+webpack.config.js
+*.map
+.vscode-test
+out/**/*test*
+coverage

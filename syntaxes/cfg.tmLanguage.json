@@ -1,0 +1,54 @@
+{
+  "scopeName": "source.cfg",
+  "name": "CFG",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.cfg",
+      "match": "//.*$"
+    },
+    {
+      "name": "keyword.control.cfg",
+      "match": "\\b(sv_|cl_|mp_|host_|deathmatch|hostname|maxplayers|maxentities|mapcyclefile|servercfgfile)\\b"
+    },
+    {
+      "name": "variable.assignment.cfg",
+      "begin": "^[ \\t]*([a-zA-Z_][a-zA-Z0-9_]*)[ \\t]*",
+      "beginCaptures": {
+        "1": { "name": "variable.other.cfg" }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "name": "keyword.operator.assignment.cfg",
+          "match": "="
+        },
+        {
+          "name": "string.quoted.double.cfg",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.cfg",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.cfg",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.cfg",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "constant.numeric.cfg",
+          "match": "\\b\\d+(\\.\\d+)?\\b"
+        }
+      ]
+    }
+  ]
+}
